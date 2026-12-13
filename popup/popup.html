@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Phishing Link Checker</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header><img src="../icons/icon32.png" alt="" width="24" height="24" /><h1>Phishing Link Checker</h1></header>
+  <section id="page" class="card">
+    <div class="label">This page</div>
+    <div id="verdict" class="verdict">Checking…</div>
+    <div id="domain" class="domain"></div>
+    <ul id="reasons"></ul>
+  </section>
+  <section class="card">
+    <label class="row"><input type="checkbox" id="enabled" /> Protection on</label>
+    <form id="test" class="row">
+      <input id="url" type="url" placeholder="Paste a link to check" required />
+      <button type="submit">Check</button>
+    </form>
+    <div id="testResult"></div>
+  </section>
+  <section class="card">
+    <div class="label">Trusted sites</div>
+    <ul id="allow"></ul>
+    <p class="muted" id="allowEmpty">None. Use "Trust this site" on a warning to add one.</p>
+  </section>
+  <p class="muted small">Checks run in your browser. No browsing data is sent anywhere.</p>
+  <script src="../src/checker.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

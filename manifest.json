@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "Phishing Link Checker",
+  "version": "0.1.0",
+  "description": "Warns before you open a suspicious link or type your password on a look-alike page. Checks run in your browser; nothing is sent anywhere.",
+  "permissions": ["storage", "activeTab"],
+  "background": { "service_worker": "src/background.js" },
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["src/checker.js", "src/content.js"],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ],
+  "action": {
+    "default_title": "Phishing Link Checker",
+    "default_popup": "popup/popup.html",
+    "default_icon": { "16": "icons/icon16.png", "32": "icons/icon32.png" }
+  },
+  "icons": { "16": "icons/icon16.png", "32": "icons/icon32.png", "48": "icons/icon48.png", "128": "icons/icon128.png" }
+}
